@@ -2,6 +2,7 @@ import asyncio
 import secrets
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
+from fastapi.middleware.cors import CORSMiddleware
 
 from dotenv import load_dotenv
 
@@ -75,6 +76,13 @@ class EvalTokenRequest(BaseModel):
 mcp_app = create_mcp_app()
 app = FastAPI(title="Twiggy Commerce", lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.post("/api/eval/token")
 def create_eval_token(payload: EvalTokenRequest, db: Session = Depends(transaction)):
